@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Poster grande -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="280dp">
+
+            <ImageView
+                android:id="@+id/ivPosterDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_movie_placeholder" />
+
+            <!-- Overlay oscuro -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_overlay" />
+
+        </FrameLayout>
+
+        <!-- Contenido -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@color/bg_card_dark"
+            android:layout_marginTop="-20dp">
+
+            <!-- Chip de género -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGeneroDetalle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Acción"
+                android:textColor="@color/gold"
+                app:chipBackgroundColor="@color/chip_bg"
+                app:chipStrokeColor="@color/gold"
+                app:chipStrokeWidth="1dp"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/tvTituloDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Título de la película"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_on_dark"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Año y puntuación en fila -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tvAnioDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2024"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary_dark"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:id="@+id/tvGeneroDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Acción"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary_dark"
+                    android:layout_marginEnd="16dp" />
+
+                <TextView
+                    android:id="@+id/tvPuntuacionDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="★ 8.5 / 10"
+                    android:textSize="14sp"
+                    android:textColor="@color/gold" />
+
+            </LinearLayout>
+
+            <!-- Separador -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider_dark"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Descripción -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sinopsis"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/gold"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvDescripcionDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Descripción de la película..."
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary_dark"
+                android:lineSpacingMultiplier="1.5"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Separador -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider_dark"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Precio de alquiler -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Precio de alquiler (S/)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_on_dark"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/gold"
+                app:hintTextColor="@color/gold"
+                app:boxBackgroundColor="@color/bg_input_dark"
+                app:startIconDrawable="@android:drawable/ic_input_add"
+                app:startIconTint="@color/gold">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPrecioDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Ej: 5.50"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/text_on_dark"
+                    android:textColorHint="@color/text_hint_dark"
+                    android:textSize="16sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Ya está en catálogo -->
+            <TextView
+                android:id="@+id/tvYaEnCatalogo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✓ Esta película ya está en tu catálogo"
+                android:textSize="13sp"
+                android:textColor="@color/estado_disponible_text"
+                android:background="@color/estado_disponible_bg"
+                android:padding="10dp"
+                android:gravity="center"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone" />
+
+            <!-- Botón agregar -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAgregarCatalogo"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Agregar al Catálogo"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/gold"
+                android:textColor="@color/bg_dark"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="20dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

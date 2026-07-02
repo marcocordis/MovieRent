@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="150dp"
+    android:viewportWidth="100"
+    android:viewportHeight="150">
+
+    <!-- Fondo -->
+    <path
+        android:fillColor="#1E2A3A"
+        android:pathData="M0,0 L100,0 L100,150 L0,150 Z" />
+
+    <!-- Ícono de película centrado -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M35,55 L65,55 L65,95 L35,95 Z" />
+    <path
+        android:fillColor="#1A1A2E"
+        android:pathData="M40,60 L60,75 L40,90 Z" />
+
+    <!-- Texto -->
+    <path
+        android:fillColor="#607D8B"
+        android:pathData="M20,110 L80,110 L80,115 L20,115 Z" />
+    <path
+        android:fillColor="#607D8B"
+        android:pathData="M30,120 L70,120 L70,125 L30,125 Z" />
+
+</vector>

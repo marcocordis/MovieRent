@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:gravity="center">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- Ícono principal -->
+        <TextView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:text="🎬"
+            android:textSize="64sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:id="@+id/tvAppNameSplash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CINE ALQUILER"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/gold"
+            android:letterSpacing="0.15"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvSubtitleSplash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tu tienda de películas"
+            android:textSize="16sp"
+            android:textColor="@color/text_secondary_dark"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+    <!-- Crédito abajo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        android:text="Powered by TMDB"
+        android:textSize="12sp"
+        android:textColor="@color/text_hint_dark" />
+
+    <!-- Barra de progreso -->
+    <ProgressBar
+        android:id="@+id/ivLogoSplash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="72dp"
+        android:indeterminateTint="@color/gold" />
+
+</RelativeLayout>

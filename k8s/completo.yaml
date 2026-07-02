@@ -1,0 +1,183 @@
+# ─────────────────────────────────────────────────────────────
+# MovieRent - Deploy completo para K3s
+# Un solo archivo para aplicar con: kubectl apply -f completo.yaml
+# ─────────────────────────────────────────────────────────────
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "2023601301"
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: movierent-config
+  namespace: "2023601301"
+data:
+  DB_HOST: "movierent-postgres"
+  DB_PORT: "5432"
+  DB_NAME: "movierent"
+  DB_USER: "movierent"
+  DB_PASSWORD: "movierent_secret"
+  TMDB_API_KEY: "91176676ceea9285ef54eabe1499893c"
+  PORT: "3000"
+  FIREBASE_PROJECT_ID: "movirent-256bf"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movierent-postgres
+  namespace: "2023601301"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: movierent-postgres
+  template:
+    metadata:
+      labels:
+        app: movierent-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: "movierent"
+        - name: POSTGRES_USER
+          value: "movierent"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_PASSWORD
+        volumeMounts:
+        - name: pgdata
+          mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      volumes:
+      - name: pgdata
+        persistentVolumeClaim:
+          claimName: movierent-pvc
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: movierent-pvc
+  namespace: "2023601301"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: movierent-postgres
+  namespace: "2023601301"
+spec:
+  selector:
+    app: movierent-postgres
+  ports:
+  - port: 5432
+    targetPort: 5432
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movierent-backend
+  namespace: "2023601301"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: movierent-backend
+  template:
+    metadata:
+      labels:
+        app: movierent-backend
+    spec:
+      containers:
+      - name: backend
+        image: marcoowo/movierent-backend:v1
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_HOST
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_PORT
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_NAME
+        - name: DB_USER
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_PASSWORD
+        - name: TMDB_API_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: TMDB_API_KEY
+        - name: FIREBASE_PROJECT_ID
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: FIREBASE_PROJECT_ID
+        # FIREBASE_SERVICE_ACCOUNT_B64 se omite (no hay permisos para secrets)
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: PORT
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: movierent-backend
+  namespace: "2023601301"
+spec:
+  type: NodePort
+  selector:
+    app: movierent-backend
+  ports:
+  - port: 3000
+    targetPort: 3000

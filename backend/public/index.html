@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieRent — Mi Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- LOGIN -->
+    <div id="loginView" class="view hidden">
+      <div class="login-card">
+        <h1>MovieRent</h1>
+        <p class="subtitle">Tu panel de alquileres</p>
+        <div id="loginError" class="error-msg hidden"></div>
+        <input type="email" id="loginEmail" placeholder="Correo electrónico" autocomplete="email">
+        <input type="password" id="loginPassword" placeholder="Contraseña" autocomplete="current-password">
+        <button id="btnLogin" onclick="login()">Iniciar sesión</button>
+        <button id="btnRegister" onclick="register()" class="btn-outline">Crear cuenta</button>
+        <div id="loginLoading" class="loading hidden">Cargando...</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardView" class="view hidden">
+      <header>
+        <div class="header-left">
+          <h1>MovieRent</h1>
+          <span class="user-email" id="userEmail"></span>
+        </div>
+        <button onclick="logout()" class="btn-logout">Cerrar sesión</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Total alquileres</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statActive">0</span>
+          <span class="stat-label">Alquiladas ahora</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statSpent">S/ 0.00</span>
+          <span class="stat-label">Total gastado</span>
+        </div>
+      </div>
+
+      <h2>Alquiladas actualmente</h2>
+      <div id="activeRentals" class="rentals-grid">
+        <p class="empty">No tienes películas alquiladas</p>
+      </div>
+
+      <h2>Historial de alquileres</h2>
+      <div id="rentalHistory" class="rentals-list">
+        <p class="empty">No hay historial</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1A1A2E;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* LOGIN */
+#loginView {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+
+.login-card {
+  background: #16213E; padding: 40px; border-radius: 16px;
+  width: 100%; max-width: 400px; text-align: center;
+}
+
+.login-card h1 { color: #FFD700; font-size: 28px; margin-bottom: 4px; }
+.login-card .subtitle { color: #B0BEC5; font-size: 14px; margin-bottom: 24px; }
+
+.login-card input {
+  width: 100%; padding: 14px 16px; margin-bottom: 12px;
+  border: 1px solid #2D3561; border-radius: 8px;
+  background: #0F3460; color: #fff; font-size: 15px;
+  outline: none; transition: border-color 0.2s;
+}
+
+.login-card input:focus { border-color: #FFD700; }
+.login-card input::placeholder { color: #607D8B; }
+
+.login-card button {
+  width: 100%; padding: 14px; margin-top: 8px;
+  border: none; border-radius: 8px; font-size: 15px;
+  cursor: pointer; transition: opacity 0.2s;
+}
+
+.login-card button:hover { opacity: 0.9; }
+#btnLogin { background: #FFD700; color: #1A1A2E; font-weight: 600; }
+.btn-outline { background: transparent; border: 1px solid #FFD700 !important; color: #FFD700; }
+
+.error-msg { background: #d32f2f; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+.loading { color: #FFD700; margin-top: 12px; font-size: 14px; }
+
+/* HEADER */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 24px; background: #16213E; border-bottom: 1px solid #2D3561;
+}
+
+header h1 { color: #FFD700; font-size: 22px; }
+.header-left { display: flex; align-items: center; gap: 16px; }
+.user-email { color: #B0BEC5; font-size: 13px; }
+
+.btn-logout {
+  background: transparent; border: 1px solid #E65100; color: #E65100;
+  padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+
+/* STATS */
+.stats {
+  display: flex; gap: 16px; padding: 24px; max-width: 900px; margin: 0 auto;
+}
+
+.stat-card {
+  flex: 1; background: #16213E; padding: 20px; border-radius: 12px; text-align: center;
+}
+
+.stat-number { display: block; font-size: 28px; font-weight: bold; color: #FFD700; }
+.stat-label { display: block; font-size: 13px; color: #B0BEC5; margin-top: 4px; }
+
+/* RENTALS */
+h2 { padding: 0 24px; margin-bottom: 16px; font-size: 18px; color: #FFE55C; }
+
+.rentals-grid, .rentals-list { padding: 0 24px 32px; max-width: 900px; margin: 0 auto; }
+.rentals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+
+.rental-card {
+  background: #16213E; padding: 14px; border-radius: 10px;
+  border-left: 3px solid #FFD700;
+}
+
+.rental-card h3 { font-size: 15px; color: #fff; margin-bottom: 4px; }
+.rental-card .meta { font-size: 12px; color: #B0BEC5; }
+.rental-card .badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 11px; margin-top: 6px;
+}
+
+.badge-active { background: #E65100; color: #fff; }
+.badge-done { background: #2E7D32; color: #fff; }
+
+.empty { color: #607D8B; font-size: 14px; text-align: center; padding: 24px; }
+
+@media (max-width: 600px) {
+  .stats { flex-direction: column; }
+  header { flex-direction: column; gap: 8px; text-align: center; }
+}

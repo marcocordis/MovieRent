@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base de la app -->
+    <style name="Theme.CineAlquiler" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/bg_dark</item>
+        <item name="colorPrimaryVariant">@color/bg_card_dark</item>
+        <item name="colorOnPrimary">@color/gold</item>
+        <item name="colorSecondary">@color/gold</item>
+        <item name="colorSecondaryVariant">@color/gold_dark</item>
+        <item name="colorOnSecondary">@color/bg_dark</item>
+        <item name="android:colorBackground">@color/bg_surface</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="actionBarStyle">@style/CineAlquiler.ActionBar</item>
+    </style>
+
+    <!-- ActionBar -->
+    <style name="CineAlquiler.ActionBar" parent="Widget.AppCompat.ActionBar">
+        <item name="background">@color/bg_dark</item>
+        <item name="titleTextStyle">@style/CineAlquiler.ActionBar.TitleText</item>
+        <item name="subtitleTextStyle">@style/CineAlquiler.ActionBar.SubtitleText</item>
+    </style>
+
+    <style name="CineAlquiler.ActionBar.TitleText" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/gold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="CineAlquiler.ActionBar.SubtitleText" parent="TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
+        <item name="android:textColor">@color/text_secondary_dark</item>
+    </style>
+
+    <!-- Tema Splash (sin ActionBar) -->
+    <style name="Theme.CineAlquiler.Splash" parent="Theme.CineAlquiler">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- NoActionBar para Activities con Toolbar propia -->
+    <style name="Theme.CineAlquiler.NoActionBar" parent="Theme.CineAlquiler">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+</resources>

@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movierent-backend
+  namespace: "40817962"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: movierent-backend
+  template:
+    metadata:
+      labels:
+        app: movierent-backend
+    spec:
+      containers:
+      - name: backend
+        image: marcoowo/movierent-backend:v1
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_HOST
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_PORT
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_NAME
+        - name: DB_USER
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: movierent-secrets
+              key: DB_PASSWORD
+        - name: TMDB_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: movierent-secrets
+              key: TMDB_API_KEY
+        - name: FIREBASE_PROJECT_ID
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: FIREBASE_PROJECT_ID
+        - name: FIREBASE_SERVICE_ACCOUNT_B64
+          valueFrom:
+            secretKeyRef:
+              name: movierent-secrets
+              key: FIREBASE_SERVICE_ACCOUNT_B64
+              optional: true
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              name: movierent-config
+              key: PORT
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: movierent-backend
+  namespace: "40817962"
+spec:
+  type: NodePort
+  selector:
+    app: movierent-backend
+  ports:
+  - port: 3000
+    targetPort: 3000
+    nodePort: 30080

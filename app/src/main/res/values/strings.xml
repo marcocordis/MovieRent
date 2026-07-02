@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cine Alquiler</string>
+    <string name="buscar_hint">Buscar película...</string>
+    <string name="sin_descripcion">Sin descripción disponible.</string>
+    <string name="precio_alquiler_label">Precio de alquiler (S/)</string>
+    <string name="btn_agregar_catalogo">Agregar al Catálogo</string>
+    <string name="btn_confirmar_alquiler">Confirmar Alquiler</string>
+    <string name="ya_en_catalogo">✓ Esta película ya está en tu catálogo</string>
+    <string name="catalogo_vacio">No hay películas en este filtro.\n\nBusca películas con TMDB para agregarlas.</string>
+</resources>

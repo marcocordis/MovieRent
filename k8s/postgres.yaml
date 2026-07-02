@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: movierent-postgres
+  namespace: "40817962"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: movierent-postgres
+  template:
+    metadata:
+      labels:
+        app: movierent-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: "movierent"
+        - name: POSTGRES_USER
+          value: "movierent"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: movierent-secrets
+              key: DB_PASSWORD
+        volumeMounts:
+        - name: pgdata
+          mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      volumes:
+      - name: pgdata
+        persistentVolumeClaim:
+          claimName: movierent-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: movierent-pvc
+  namespace: "40817962"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: movierent-postgres
+  namespace: "40817962"
+spec:
+  selector:
+    app: movierent-postgres
+  ports:
+  - port: 5432
+    targetPort: 5432
